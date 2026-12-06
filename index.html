@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ka">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#111a24" />
+    <title>სახურავების მორბენალი — Rooftop Run</title>
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="script.js"></script>
+  </head>
+  <body>
+    <main class="game-shell">
+      <canvas id="game" aria-label="3D parkour თამაში"></canvas>
+      <div class="vignette" aria-hidden="true"></div>
+
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Rooftop Run">
+          <span class="brand-mark">R</span>
+          <span class="brand-name">ROOFTOP<span>RUN</span></span>
+        </a>
+        <div class="run-label"><span class="live-dot"></span>ქალაქის მარშრუტი</div>
+        <div class="stats">
+          <div class="stat"><span class="stat-icon">✦</span><span id="coin-count">00</span></div>
+          <div class="stat"><span class="stat-icon flag-icon">⚑</span><span id="checkpoint-label">სახურავი 01</span></div>
+        </div>
+      </header>
+
+      <section class="mission-card" aria-live="polite">
+        <div class="eyebrow">შენი მისია</div>
+        <h1>სახურავებზე<br /><span>გადახტი.</span></h1>
+        <p>გადალახე ქალაქი, შეაგროვე ნიშნები და მიაღწიე ფინიშს.</p>
+        <div class="progress-track"><span id="progress-fill"></span></div>
+        <div class="progress-caption"><span>მარშრუტი</span><span id="progress-label">01 / 10</span></div>
+      </section>
+
+      <div class="height-indicator"><span class="height-line"></span><span id="height-label">3 მ</span></div>
+
+      <section class="start-screen" id="start-screen">
+        <div class="start-card">
+          <div class="start-kicker"><span class="live-dot"></span>3D პარკური • ქალაქის სახურავები</div>
+          <h2>ქალაქი შენია.<br /><span>იფრინე სახურავებზე.</span></h2>
+          <p>ირბინე სახურავიდან სახურავზე, იხტუნე დაბრკოლებებზე და აცოცდი მაღალ შენობებზე.</p>
+          <div class="control-list">
+            <div class="control-item"><kbd>W</kbd><span>სირბილი წინ</span></div>
+            <div class="control-item"><kbd>A</kbd><kbd>D</kbd><span>მარცხნივ / მარჯვნივ</span></div>
+            <div class="control-item"><kbd>SPACE</kbd><span>ნახტომი</span></div>
+            <div class="control-item"><kbd>C</kbd><span>აცოცება</span></div>
+          </div>
+          <button class="start-button" id="start-button"><span>თამაშის დაწყება</span><span aria-hidden="true">↗</span></button>
+          <div class="start-note">გადმოვარდნისას ბოლო სახურავზე დაბრუნდები</div>
+        </div>
+      </section>
+
+      <section class="victory-screen is-hidden" id="victory-screen" aria-live="polite">
+        <div class="victory-card">
+          <div class="victory-medal" aria-hidden="true"><span>★</span></div>
+          <div class="victory-kicker">ლეველი დასრულებულია</div>
+          <h2>შენ გაიმარჯვე!</h2>
+          <p>სახურავების მარშრუტი გადალახულია.</p>
+          <div class="victory-badge"><span aria-hidden="true">✦</span><strong id="victory-badge-label">გამარჯვების ნიშანი #1</strong></div>
+          <div class="skin-reward">
+            <span class="skin-preview" id="skin-preview" aria-hidden="true"></span>
+            <span class="skin-reward-copy"><small>ახალი სკინი განბლოკილია</small><strong id="skin-name">...</strong></span>
+            <span class="unlock-tag">UNLOCKED</span>
+          </div>
+          <div class="victory-total"><span>სულ გამარჯვება</span><strong id="victory-total">1</strong></div>
+          <div class="save-warning" id="save-warning">სკინის შენახვა ვერ მოხერხდა — შემდეგი თამაშისას ჯილდო შესაძლოა არ დარჩეს.</div>
+          <button class="replay-button" id="replay-button"><span>მარშრუტის თავიდან გავლა</span><span aria-hidden="true">↻</span></button>
+          <div class="victory-note">ახალი სკინი უკვე აღჭურვილია</div>
+        </div>
+      </section>
+
+      <div class="toast" id="toast" role="status"></div>
+      <div class="climb-hint" id="climb-hint"><kbd>C</kbd>  აცოცდი</div>
+      <div class="jump-hint" id="jump-hint"><kbd>SPACE</kbd>  ნახტომი</div>
+
+      <nav class="touch-controls" aria-label="სენსორული მართვა">
+        <div class="touch-move">
+          <button data-key="a" aria-label="მარცხნივ">←</button>
+          <button data-key="w" aria-label="წინ">↑</button>
+          <button data-key="d" aria-label="მარჯვნივ">→</button>
+        </div>
+        <div class="touch-actions">
+          <button data-key="c" aria-label="აცოცება">C</button>
+          <button data-key=" " aria-label="ნახტომი">↟</button>
+        </div>
+      </nav>
+
+      <footer class="bottom-bar">
+        <span class="location"><span class="location-mark">⌖</span> ძველი ქალაქი <span class="location-divider">/</span> სახურავების მარშრუტი</span>
+        <span class="footer-tip">იპოვე შენი გზა ზემოთ <span>↗</span></span>
+      </footer>
+    </main>
+  </body>
+</html>
